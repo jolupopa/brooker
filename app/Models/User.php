@@ -22,6 +22,11 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'company_id',
+        'verified',
+        'metadata',
+        'active'
     ];
 
     /**
@@ -47,6 +52,60 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
+            'metadata'=>'array'
         ];
+    }
+
+      // 👇 Helpers de rol
+    public function isClient()
+    {
+        return $this->role === 'client';
+    }
+
+    public function isTransporter()
+    {
+        return $this->role === 'transporter';
+    }
+
+    public function isAdmin()
+    {
+        return $this->role === 'administrator';
+    }
+
+    public function client(){ 
+        return $this->hasOne(Client::class,'user_id');
+    }
+
+    public function transporter(){ 
+        return $this->hasOne(Transporter::class,'user_id'); 
+    }
+
+    public function vehicles(){ 
+        return $this->hasMany(Vehicle::class,'user_id'); 
+    }
+
+    public function company(){ 
+        return $this->belongsTo(Company::class); 
+    }
+
+
+    public function scopeOfType($q,$role){ 
+        return $q->where('role',$role); 
+    }
+
+    // 1. RELACIÓN DE PERFIL CLIENTE: Un usuario PUEDE tener un (hasOne) perfil de cliente.
+    // User -> Client (1:1)
+    public function clientProfile()
+    {
+        // Laravel buscará un Client donde client.user_id = user.id
+        return $this->hasOne(Client::class);
+    }
+
+    // 2. RELACIÓN DE PERFIL TRANSPORTISTA: Un usuario PUEDE tener un (hasOne) perfil de transportista.
+    // User -> Transporter (1:1)
+    public function transporterProfile()
+    {
+        // Laravel buscará un Transporter donde transporter.user_id = user.id
+        return $this->hasOne(Transporter::class);
     }
 }

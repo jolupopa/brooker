@@ -15,13 +15,34 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::firstOrCreate(
-            ['email' => 'test@example.com'],
-            [
-                'name' => 'Test User',
-                'password' => 'password',
-                'email_verified_at' => now(),
-            ]
-        );
+        // User::firstOrCreate(
+        //     ['email' => 'test@example.com'],
+        //     [
+        //         'name' => 'Test User',
+        //         'password' => 'password',
+        //         'email_verified_at' => now(),
+        //     ]
+        // );
+
+        \App\Models\User::factory()->create([
+        'name' => 'Cliente Demo',
+        'email' => 'cliente@demo.com',
+        'password' => 'password',
+        'role' => 'cliente',
+        ]);
+
+        \App\Models\User::factory()->create([
+            'name' => 'Transportista Demo',
+            'email' => 'transportista@demo.com',
+            'password' => 'password',
+            'role' => 'transportista',
+        ]);
+
+        \App\Models\User::factory()->create([
+            'name' => 'Administrador',
+            'email' => 'admin@demo.com',
+            'password' => 'password',
+            'role' => 'admin',
+        ]);
     }
 }
